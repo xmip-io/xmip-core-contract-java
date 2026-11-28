@@ -1,18 +1,33 @@
 # xmip-core-contract-java
 
-A content contract authored in Java: a C shim hosts the JVM in-process through JNI and forwards the contract table. A technology of
-[xmip-core-contract](https://github.com/IlleNilsson/xmip-core-contract); ADR-0042
-decision 3 admits a contract in any declared language, and ADR-0012 makes
-`include/xmip_module.h` in xmip-core-abi the boundary it conforms to.
+An example, and no part of Xmip: a content contract written in Java, behind a
+C shim that a node opens as a shared library through the module boundary,
+`include/xmip_module.h` in
+[xmip-core-abi](https://github.com/IlleNilsson/xmip-core-abi) (ADR-0012).
 
-What it claims today: well-formedness is bytes, every Stream is read to its end
-and held (ADR-0042 decision 1). A descriptor a Location binds is kept and
-answered by `implies`. A contract with a real standard replaces the one
-judgment function and nothing else; the entrypoint, the table and the lifecycle
-are done.
+**It embeds a Java virtual machine in the process that loads it.** The shim
+starts a JVM inside the host through JNI and forwards every call of the
+contract table to Java. ADR-0018, amendment 2026-10-05, keeps a JVM out of
+Xmip's own processes unless configuration invites it, so this shows a module
+of one's own, never one of Xmip's. The owner mounted it as an example on
+2026-11-28: *Mount them all*.
 
-## Verification
+## What it shows
 
-`verify.ps1` is the gate xgit runs: it builds the loadable library and drives
-it through a probe written against the header's own types. It needs the
-toolchain `prerequisite.toml` declares for this language.
+- `java/xmip/contract/Contract.java`: the contract itself, `validate` judging
+  a whole Stream against the bound descriptor and `implies` answering what
+  the descriptor determines.
+- `shim/xmip_java_shim.c`: the entrypoint, the contract table and the
+  lifecycle as the C example in `example/contract-c_cpp` has them. The JVM's
+  library is opened at `start`, never linked, from `XMIP_JVM_LIBRARY` or
+  under `JAVA_HOME`, with the class path `XMIP_JAVA_CLASSPATH`; one JVM per
+  process being JNI's rule, a second module instance attaches to the first's.
+- `tests/ContractTest.java`: plain Java checks with no framework, the JDK the
+  only thing they need.
+
+## Where it stands
+
+Mounted at `example/contract-java` (ADR-0016, amendment 2026-11-28). It needs
+a JDK and a C compiler, with `module/foundation/abi/include` and the JDK's
+`jni.h` on the include path; nothing in the estate builds, tests or loads it
+yet (open problem 236).

@@ -1,8 +1,5 @@
-# Build output. verify.ps1 writes here; nothing here is committed.
+# Build output; nothing here is committed.
 build/
-.zig-cache/
-zig-cache/
-zig-out/
 
 # Editors and OS
 .vscode/

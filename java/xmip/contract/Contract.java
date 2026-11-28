@@ -1,12 +1,12 @@
 package xmip.contract;
 
 /**
- * The Java content contract - a technology of xmip-core-contract, in Java.
- *
- * <p>ADR-0042 decision 3: a contract may be authored in any declared language
- * over the C ABI. A JVM cannot export the C entrypoint itself, so the shim in
- * {@code shim/} does: it hosts this JVM in-process through JNI and forwards the
- * contract table to this class (owner, 2026-09-07). Nothing here touches Xmip's
+ * A content contract in Java - an example of a module of one's own, which
+ * ADR-0042 decision 3 makes an external module behind the C ABI, compiled by
+ * its author. A JVM cannot export the C entrypoint itself, so the shim in
+ * {@code shim/} does: it hosts a JVM through JNI in the process that loads it,
+ * which ADR-0018 keeps out of Xmip's own processes unless configuration invites
+ * it, and forwards the contract table to this class. Nothing here touches Xmip's
  * Rust or its C header; the shim is the only thing that does.
  *
  * <p>What it claims: well-formedness is bytes (ADR-0042 decision 1). A Java
