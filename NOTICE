@@ -1,0 +1,7 @@
+xmip-core-contract-java
+Copyright the Xmip authors.
+
+Licensed under the Apache License, Version 2.0 (LICENSE): an example of a
+module built on the module boundary, which a developer may copy into a
+module of their own and keep that module theirs to license (ADR-0023,
+amendment 2026-11-28). The rest of Xmip is AGPL-3.0-or-later.
