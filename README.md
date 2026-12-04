@@ -3,7 +3,7 @@
 An example, and no part of Xmip: a content contract written in Java, behind a
 C shim that a node opens as a shared library through the module boundary,
 `include/xmip_module.h` in
-[xmip-core-abi](https://github.com/IlleNilsson/xmip-core-abi) (ADR-0012).
+[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (ADR-0012).
 
 **It embeds a Java virtual machine in the process that loads it.** The shim
 starts a JVM inside the host through JNI and forwards every call of the
