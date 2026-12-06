@@ -3,10 +3,13 @@
 An example, and no part of Xmip: a content contract written in Java, behind a
 C shim that a node opens as a shared library through the module boundary,
 `include/xmip_module.h` in
-[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (ADR-0012).
+[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (architecture
+decision record ADR-0012). It is Apache-2.0, so a module made from it stays
+its author's (ADR-0023, amendment 2026-11-28).
 
-**It embeds a Java virtual machine in the process that loads it.** The shim
-starts a JVM inside the host through JNI and forwards every call of the
+**It embeds a Java virtual machine (JVM) in the process that loads it.** The
+shim starts a JVM inside the host through the Java Native Interface (JNI)
+and forwards every call of the
 contract table to Java. ADR-0018, amendment 2026-10-05, keeps a JVM out of
 Xmip's own processes unless configuration invites it, so this shows a module
 of one's own, never one of Xmip's. The owner mounted it as an example on
@@ -22,8 +25,8 @@ of one's own, never one of Xmip's. The owner mounted it as an example on
   library is opened at `start`, never linked, from `XMIP_JVM_LIBRARY` or
   under `JAVA_HOME`, with the class path `XMIP_JAVA_CLASSPATH`; one JVM per
   process being JNI's rule, a second module instance attaches to the first's.
-- `tests/ContractTest.java`: plain Java checks with no framework, the JDK the
-  only thing they need.
+- `tests/ContractTest.java`: plain Java checks with no framework, the Java
+  Development Kit (JDK) the only thing they need.
 
 ## Where it stands
 
